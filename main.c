@@ -7,12 +7,12 @@ clientes e os produtos comprados pelos clientes devem
 ser gerados aleatoriamente. */
 
 #include <stdio.h>
-#include <stdlib.h> // numeros aleatorios
-#include <time.h>   // funcao time
+#include <stdlib.h>
+#include <time.h>
 
 // define o maximo de produtos e cliente ordenados pelo professor
-#define PRODUTOS 200 // maximo de produtos
-#define CLIENTES 50  // maximo de clientes
+#define PRODUTOS 200 // diz que o maximo de produtos eh 200
+#define CLIENTES 50  // diz qeu o maximo de clientes eh 50
 
 /*
  * funcao auxiliar para gerar um numero aleatorio
@@ -41,7 +41,7 @@ void executar_simulacao(int numprodts, int numclientes) {
         preco[i] = p;
     }
 
-    // laço para gerar a compra de cada cliente da loja
+    // laço pra gerar a compra de cada cliente da loja
     for (i = 0; i < numclientes; i++) {
         compra[i] = gerar_aleatorio(numprodts);
     }
@@ -71,32 +71,32 @@ void executar_simulacao(int numprodts, int numclientes) {
 
 int main() {
     
-    int numprodts;   // numero de produtos
-    int numclientes; // numero de clientes
-    int opcao;       // opcao escolhida pelo user no switch case
+    int numprodts;
+    int numclientes;
+    int opcao;    
     
-    // gerador de numeros aleatorios igual ao do professor
+    // gerad numeros aleatorios
     srand((unsigned) time(NULL));
     
-    // menu switch case para o user escolher como o programa deve seguir
+    // menu switch case do trabalho n1 para o user escolher como o programa deve seguir
     do {
         printf("\n-=- Simulador de Vendas da Loja -=-\n");
         printf("Escolha uma opcao:\n\n");
-        printf("1 - Iniciar simulacao (Modo Manual)\n");
-        printf("2 - Iniciar simulacao (Modo Automatico)\n");
+        printf("1 - Iniciar simulacao Manual\n");
+        printf("2 - Iniciar simulacao Automatico\n");
         printf("3 - Sobre o programa\n");
         printf("0 - Sair\n");
         printf("\nDigite sua opcao: ");
         
         scanf("%d", &opcao);
         
-        // limpa o buffer de entrada
+        // limpa ate o \n
         while (getchar() != '\n'); 
         
-        // caso opcao do user = x, faça Y.
+        // caso opcao do user = x, faça y
         switch (opcao) {
             
-            case 1: // manual
+            case 1: // modo manual
                 printf("\n--- Modo Manual Selecionado ---\n\n");
                 
                 printf("Digite o numero de produtos (max: %d): ", PRODUTOS);
@@ -105,7 +105,6 @@ int main() {
                 printf("Digite o numero de clientes (max: %d): ", CLIENTES);
                 scanf("%d", &numclientes);
                 
-                // limpa o buffer de entrada (dos dois scanf acima)
                 while (getchar() != '\n'); 
                 
                 // garante que o usuario escolha uma opcao valida
